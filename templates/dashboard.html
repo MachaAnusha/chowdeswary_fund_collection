@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+  <h3>Donations</h3>
+
+  <form method="get" class="row">
+    <input type="text" name="q" placeholder="Search name/phone/month/year" value="{{ q }}">
+    <button class="btn">Search</button>
+    <a class="btn secondary" href="{{ url_for('export_excel') }}">Export to Excel</a>
+    <a class="btn danger right" href="{{ url_for('logout') }}">Logout</a>
+  </form>
+
+  <table class="table">
+    <thead>
+      <tr>
+        <th>Time</th><th>Name</th><th>Phone</th><th>Month</th><th>Year</th><th>Amount</th><th>UPI Txn</th><th>Status</th><th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+    {% for d in donations %}
+      <tr>
+        <td>{{ d.timestamp.strftime('%Y-%m-%d %H:%M') }}</td>
+        <td>{{ d.name }}</td>
+        <td>{{ d.phone }}</td>
+        <td>{{ d.month }}</td>
+        <td>{{ d.year }}</td>
+        <td>₹{{ '%.2f'|format(d.amount) }}</td>
+        <td>{{ d.upi_txn }}</td>
+        <td class="{{ 'paid' if d.status=='Paid' else 'pending' }}">{{ d.status }}</td>
+        <td>
+          {% if d.status != 'Paid' %}
+          <form method="post" action="{{ url_for('mark_paid', donation_id=d.id) }}" class="inline">
+            <input name="upi_txn" placeholder="UPI txn id" required>
+            <button class="btn small">Mark Paid</button>
+          </form>
+          {% else %}-{% endif %}
+        </td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}

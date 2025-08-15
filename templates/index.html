@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="post">
+  <h2>🎉 This Month's Drive</h2>
+  <p>Pre-register your monthly contribution. Fresh data will help us plan and acknowledge you!</p>
+</section>
+
+<section class="card">
+  <h3>Donate</h3>
+  <form method="post">
+    {{ form.hidden_tag() }}
+    <label>Name {{ form.name(size=40) }}</label>
+    <label>Phone (10 digits) {{ form.phone(size=40) }}</label>
+    <div class="row">
+      <label>Month {{ form.month() }}</label>
+      <label>Year {{ form.year(size=6, value=now().year if now else 2025) }}</label>
+    </div>
+    <label>Amount (₹) {{ form.amount(step="0.01") }}</label>
+    {{ form.submit(class="btn") }}
+  </form>
+  <p class="hint">On mobile, tapping the next page's link should open your UPI app (PhonePe/GPay).</p>
+</section>
+
+<p class="admin-link"><a href="{{ url_for('login') }}">Admin Login</a></p>
+{% endblock %}

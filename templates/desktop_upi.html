@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>UPI Payment</title>
+</head>
+<body>
+    <h2>Complete Your Payment</h2>
+    <p>Amount: ₹{{ amount }}</p>
+    <p>UPI ID: <b>{{ upi_id }}</b></p>
+    <p><a href="{{ upi_url }}">Click here</a> if you are on mobile</p>
+    <button onclick="copyUPI()">Copy UPI Link</button>
+
+    <script>
+        function copyUPI() {
+            navigator.clipboard.writeText("{{ upi_url }}");
+            alert("UPI Payment Link copied!");
+        }
+    </script>
+</body>
+</html>

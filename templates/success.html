@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Payment Success</title>
+</head>
+<body>
+<h2>Thank you for your payment!</h2>
+{% if txn_id %}
+<p>Your Transaction ID: {{ txn_id }}</p>
+{% endif %}
+</body>
+</html>

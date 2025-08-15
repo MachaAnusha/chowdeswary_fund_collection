@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+  <h3>Complete Your Payment</h3>
+  <p><strong>Amount: ₹{{ '%.2f'|format(amount) }}</strong></p>
+  <p><strong>UPI ID:</strong> {{ vpa }}</p>
+
+  <p><a class="btn" href="{{ upi_link }}">Open UPI App</a></p>
+  <p>Or scan the QR below in your PhonePe/GPay app:</p>
+  <img src="data:image/png;base64,{{ qr_base64 }}" alt="UPI QR" style="max-width:220px;">
+
+  <p class="small">After payment, the treasurer will mark your donation as <em>Paid</em> in the system.</p>
+  <p><a href="{{ url_for('thanks') }}">Done</a></p>
+</section>
+{% endblock %}
